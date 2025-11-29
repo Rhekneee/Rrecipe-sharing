@@ -1,0 +1,1145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+*,*::before,*::after{
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: var(--cl-2--);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Warm & Inviting Palette Implementation */
+body{
+  --cl-1--:#fff;
+  --cl-2--:#5F4031; /* Button Base: Warm Brown */
+  --cl-3--:#4A3025; /* Button Hover: Darker Cocoa (A darker shade of --cl-2--) */
+  --cl-4--:#e7fafe;
+  --cl-5--:linear-gradient(180deg, rgba(231, 249, 253, 0) 0%, #e7f9fd 100%);
+  --cl-6--:rgba(0,0,0,0.6);
+  --cl-7--:rgba(0,0,0,0.05);
+  background: var(--cl-1--);
+  margin: 0;
+}
+  
+img{
+  max-width: 100%;
+}
+
+h1,h2,h5,h6,p{
+  margin: 0%;
+}
+
+a{
+  display: inline-block;
+  text-decoration: none;
+  transition: 0.3s ease-in-out;
+  -webkit-transition: 0.3s ease-in-out;
+  -moz-transition: 0.3s ease-in-out;
+  -ms-transition: 0.3s ease-in-out;
+  -o-transition: 0.3s ease-in-out;
+}
+ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row{
+  display: flex;
+}
+
+.column{
+  display: grid;
+  gap: 1em;
+}
+
+.container{
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+/* Header section */
+.header {
+  overflow: hidden;
+  background-color:var(--cl-1--);
+  padding: 2px 2px 0px 0px;
+  position: fixed;
+  z-index: 10; 
+  top: 0em; /* Align to the top */
+  width: 100%; /* Ensure full width */
+}
+
+/* Style the header links */
+.header a {
+  float: right;
+  color: black;
+  text-align: center;
+  padding: 12px;
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 25px;
+  border-radius: 4px;
+  margin-top: 1em;
+  margin-right: 2em;
+}
+
+/* Style the logo link (notice that we set the same value of line-height and font-size to prevent the header to increase when the font gets bigger */
+.header a.logo {
+  float: left;
+  max-height: 100px; /* Adjust the logo size as needed */
+  margin-top: 0%;
+  padding-left: 4em;
+}
+
+/* Change the background color on mouse-over */
+.header a:hover {
+  color: var(--cl-3--);
+}
+
+/* Style the active/current link*/
+.header a.active {
+  background-color: dodgerblue;
+  color: white;
+}
+
+.header a.active:hover{
+  background: var(--cl-3--);
+  box-shadow: 3px 3px 6px var(--cl-6--);
+}
+
+/* Float the link section to the right */
+.header-right {
+  float: right;
+}
+
+/* Add media queries for responsiveness - when the screen is 500px wide or less, stack the links on top of each other */
+@media screen and (max-width: 500px) {
+  .header a {
+    float: none;
+    display: block;
+    text-align: left;
+    margin:0em;
+  }
+
+  .header-right {
+    float: none;
+  }
+
+  .header a.logo {
+    padding-left: 2em;
+  }
+}
+
+.logo {
+  z-index: 100; /* Ensure the logo is above the navigation */
+}
+
+.logo img {
+  max-height: 100px; /* Adjust the logo size as needed */
+  margin-top: 0%;
+  padding: 0em 0em 1em 0em;
+}
+
+nav a{
+  font-weight: 500;
+  font-size: 16px;
+}
+
+nav a:hover{
+  color:var(--cl-3--);
+  fill:var(--cl-3--);
+  text-decoration: underline; 
+}
+
+nav ul{
+  align-items: center;
+  gap: 2em;
+}
+
+.hero{
+  margin: 7em 0;
+  fill: var(--cl-2--);
+  position: relative;
+}
+
+.hero::after, .hero::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  height: 90%;
+  width:  2.5;
+  background: var(--cl-4--);
+  z-index: 0;
+}
+
+.hero::after {
+  left: 0;
+  border-radius: 0px 50px 50px 0px;
+}
+.hero::before{
+  right: 0;
+  border-radius: 50px 0px 0px 50px;
+}
+
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-slides {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+}
+
+.hero-slide {
+  display: none;
+  width: 100%;
+  opacity: 0;
+}
+
+.hero-slide.active {
+  display: block;
+  opacity: 1;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.hero-slide .container {
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: contain;
+  overflow: hidden;
+  border-radius: 50px;
+  position: relative;
+  z-index: 1;
+  min-height: 500px;
+  height: 500px;
+}
+
+/* Carousel Navigation Arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  color: var(--cl-2--);
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 15px 20px;
+  border-radius: 50%;
+  z-index: 10;
+  transition: all 0.3s ease;
+  user-select: none;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-arrow:hover {
+  background-color: var(--cl-3--);
+  color: var(--cl-1--);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+  left: 20px;
+}
+
+.carousel-next {
+  right: 20px;
+}
+
+/* Carousel Dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.dot:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.2);
+}
+
+.dot.active {
+  background-color: var(--cl-3--);
+  border-color: var(--cl-3--);
+  transform: scale(1.3);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero h1{
+  font-weight: 600;
+  font-size: 50px;
+  text-transform: capitalize;
+  padding: 1em 0;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ff4500; /* Or any color you prefer */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  text-decoration: none; /* Remove underline from link */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.hero-btn svg {
+  margin-left: 8px; /* Space between text and SVG icon */
+  fill: white; /* SVG color */
+}
+
+.hero-content{
+  background: rgba(231, 250, 254, 0.9);
+  padding: 2em;
+}
+
+section.recipe.container  {
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: capitalize;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding: 2em;
+  background-color: var(--cl-1--);
+  border-radius: 15px;
+}
+
+div.recipe.row  {
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: var(--cl-1--);
+  padding: 0.5em;
+  max-width: 135px;
+  box-shadow: 3px 3px 6px var(--cl-6--);
+  border-radius: 30px;
+  margin-top: 2em;
+}
+
+.recipe img{
+  max-width: 20px;
+}
+
+p{
+  font-size: 16px;
+  color: var(--cl-6--);
+}
+
+.time{
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  padding: 2em 0;
+  display: flex;
+  flex-direction:row;
+}
+
+.time .row{
+  align-items: center;
+  gap: 1em;
+  display: flex;
+}
+
+.time svg {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.hero .time .row{
+  background: var(--cl-7--);
+  padding: 0.5em 1em;
+  border-radius: 30px;
+}
+
+.time p{
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.hero h6{
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: capitalize;
+}
+
+.hero a, .learn a, .subscibe-input a{
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: capitalize;
+  color: var(--cl-1--);
+  fill: var(--cl-1--);
+  background: var(--cl-2--);
+  padding: 1.5em 2.5em;
+  align-items: center;
+  gap: 1em;
+  border-radius: 15px;
+}
+
+.hero a:hover, .learn a:hover, .subscibe-input a:hover{
+  background: var(--cl-3--);
+  box-shadow: 3px 3px 6px var(--cl-6--);
+}
+
+.category, .recipe, .try{
+  padding: 2em 0;
+}
+
+.category-title{
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2em;
+}
+
+h2{
+  font-weight: 600;
+  font-size: clamp(30px, 5vw, 43px);
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.category-title a {
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: capitalize;
+  background: var(--cl-4--);
+  padding: 0.8em 1.5em;
+  border-radius: 15px;
+}
+
+.category-title a:hover{
+  background: var(--cl-3--);
+  color: var(--cl-1--);
+  box-shadow:3px 3px 6px var(--cl-6--);
+}
+
+.category-cards{
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2em;
+  padding: 2em 0;
+}
+
+
+.cat-card{
+  text-align: center;
+  background: linear-gradient(180deg, rgba(112, 130, 70, 0)0%, rgba(112, 130, 70, 0.2)100%);
+  padding: 1em;
+  border-radius: 30px;
+}
+
+.cat-card:nth-of-type(1){
+  background: linear-gradient(180deg, rgba(255, 0, 0, 0)0%, rgb(255, 0, 0, 0.4)100%);
+}
+
+.cat-card:nth-of-type(2){
+  background: linear-gradient(180deg, rgba(241, 61, 61, 0)0%, rgba(255, 149, 0, 0.4)100%);
+}
+
+.cat-card:nth-of-type(3){
+  background: linear-gradient(180deg, rgba(8, 127, 0, 0)0%, rgba(8, 127, 0, 0.4)100%);
+}
+
+.cat-card:nth-of-type(4){
+  background: linear-gradient(180deg, rgba(112, 130, 70, 0)0%, rgba(252, 22, 133, 0.4)100%);
+}
+
+.cat-card:nth-of-type(5){
+  background: linear-gradient(180deg, rgba(5, 31, 233, 0)0%, rgba(5, 31, 233, 0.4)100%);
+}
+
+.cat-card img{
+  object-fit: cover;
+  max-width: 80px;
+  -webkit-box-reflect: below 0px linear-gradient(transparent, transparent, rgba(0, 0, 0, 0.4));
+}
+
+.cat-card h6{
+  font-weight: 600;
+  font-size: 18px;
+  padding-top: 1.5em;
+}
+
+.cat-card:hover, .card:hover, .instagram-cards a:hover{
+  transform: scale(0.95);
+}
+
+.section-title{
+  text-align: center;
+  max-width: 900px;
+  margin: 0% auto;
+}
+
+.section-title p{
+  font-size: 16px;
+  padding: 1em 0;
+}
+
+.recipe-cards{
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: center;
+  gap: 2em;
+  padding: 2em 0;
+}
+
+.instagram-cards, .try-cards{
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  justify-content: center;
+  gap: 2em;
+  padding: 2em 0;
+}
+
+.card {
+  background: var(--cl-5--);
+  padding: 1em;
+  border-radius: 15px;
+  box-shadow: 3px 3px 6px var(--cl-6--);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 1em;
+}
+
+.card h5{
+  font-weight: 600;
+  font-size: 24px;
+  padding-top: 0.5em;
+}
+
+.learn{
+  align-items: center;
+  flex-wrap: wrap-reverse;
+  gap: 2em;
+  padding: 2em 0;
+}
+
+.learn>*, .try-content>*{
+  flex: 1 1 25em;
+}
+
+.learn p{
+  padding: 2em 0;
+}
+
+.learn-img{
+  justify-content:center;
+  background: var(--cl-5--);
+}
+
+.instagram{
+  background: var(--cl-5--);
+  padding: 2em 0;
+  margin: 2em 0em 2em 2em;
+}
+
+.instagram-cards{
+  padding: 1em;
+}
+
+.instagram-item {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.instagram-item:hover {
+  transform: scale(0.95);
+}
+
+.instagram-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  overflow: auto;
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  object-fit: contain;
+  margin-top: 5vh;
+  animation: zoomIn 0.3s;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1001;
+  transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: var(--cl-3--);
+}
+
+footer {
+  padding: 2em 0;
+  fill: var(--cl-2--);
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2em;
+  padding: 1em 0;
+  background-repeat: no-repeat;
+}
+
+.text-content{
+  padding: 0em 1em;
+  margin: 0em 0em 0em 0em;
+  gap: 2em;
+}
+
+
+footer hr {
+  color: rgba(0, 0, 0, 0.1);
+}
+
+.back-to-top {
+  bottom: 0;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  background-position: right;
+}
+
+.back-to-top a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background-color: var(--cl-2--);
+  color: var(--cl-1--);
+  text-decoration: none;
+  border-radius: 25px;
+  border: 2px solid var(--cl-2--);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.back-to-top a img {
+  filter: brightness(0) invert(1);
+}
+
+.back-to-top a:hover {
+  background-color: var(--cl-3--);
+  border-color: var(--cl-3--);
+  color: var(--cl-1--);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.copy-rights{
+  margin: auto;
+  text-align: center;
+}
+
+@media screen and (max-width:900px) {
+  .toggleMenu{
+    position: absolute;
+    right: 7%;
+    top: 5%;
+    background-image: url(./icon/toggle-column-svgrepo-com.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 30px;
+    width: 30px;
+    height: 70px;
+    z-index: 2000;
+    transition: background-size 0.3s ease-in-out;
+  }
+  .logo {
+    background-size: contain;
+    transition: background-size 0.3s ease-in-out, background-image 0.3s ease-in-out;
+  }
+
+  .toggleMenu.active ~ .logo {
+    background-image: url(./icon/try7.svg);
+    background-size: 20px; /* Adjust this size as needed */
+  }
+
+  .toggleMenu.active{
+    position: fixed;
+    background-image: url(./icon/close-1511-svgrepo-com.svg);
+    background-size: 25px;
+  }
+  
+  .navigation {
+    position: fixed;
+    top: 5;
+    left: 0;
+    width: 100%;
+    height: 80vh;
+    background: var(--cl-1--);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.1s ease-in-out, opacity 0.2s ease-in-out;
+  }
+
+  .navigation.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .primary-links {
+    display: flex;
+    flex-direction: column-reverse;
+    list-style: none;
+   justify-content: center;
+    margin: 0;
+  }
+
+  .primary-links li {
+    margin: 5px 0;
+  }
+
+  .hero .container{
+    background-size: cover;
+  }
+  
+  /* Carousel mobile adjustments */
+  .carousel-arrow {
+    font-size: 30px;
+    padding: 10px 15px;
+    width: 50px;
+    height: 50px;
+  }
+  
+  .carousel-prev {
+    left: 10px;
+  }
+  
+  .carousel-next {
+    right: 10px;
+  }
+  
+  .carousel-dots {
+    bottom: 10px;
+  }
+  
+  .dot {
+    height: 10px;
+    width: 10px;
+  }
+
+  .subscribe{
+    background-size: contain;
+  }
+}
+
+@media screen and (min-width:600px){
+  .hero-content .content{
+    max-width: 600px;
+  }
+
+  .recipe-cards{
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card img{
+    max-height: 250px;
+  }
+
+  .learn-content div{
+    max-width: 500px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .recipe-cards{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .recipe-cards{
+    grid-template-columns: 1fr;
+  }
+  
+  /* Category cards - 2 columns and hide titles on mobile */
+  .category-cards{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
+  }
+  
+  .cat-card h6{
+    display: none;
+  }
+  
+  .cat-card{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5em;
+    overflow: hidden;
+  }
+  
+  .cat-card img{
+    max-width: 100px;
+    -webkit-box-reflect: none;
+  }
+  
+  /* Instagram section mobile - center boxes and remove dead space */
+  .instagram{
+    margin: 1em 0;
+    padding: 1.5em 0;
+  }
+  
+  .instagram .container{
+    max-width: 95%;
+  }
+  
+  .instagram-cards{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1em;
+    padding: 0.5em;
+    justify-items: center;
+  }
+  
+  .instagram-item{
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .instagram-item img{
+    border-radius: 8px;
+  }
+  
+  /* Modal mobile adjustments */
+  .modal-content {
+    width: 95%;
+    margin-top: 10vh;
+  }
+  
+  .close-btn {
+    top: 10px;
+    right: 20px;
+    font-size: 35px;
+  }
+  
+  /* Back to Top button mobile - icon only, positioned on right side in footer */
+  .back-to-top {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  
+  .back-to-top a {
+    padding: 12px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+  }
+  
+  .back-to-top a img {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    flex-shrink: 0;
+    display: block;
+    text-indent: 0;
+  }
+  
+  /* Make cards rectangular on mobile - reduce height, horizontal layout */
+  .recipe-cards .card,
+  .try-cards .card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 0.8em;
+    gap: 1em;
+    max-height: 120px;
+    overflow: hidden;
+  }
+  
+  .recipe-cards .card img,
+  .try-cards .card img {
+    width: 100px;
+    height: 85px;
+    max-width: 100px;
+    max-height: 85px;
+    min-width: 100px;
+    object-fit: cover;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  
+  /* Stack h5 and time vertically */
+  .recipe-cards .card h5,
+  .try-cards .card h5 {
+    font-size: 15px;
+    padding-top: 0;
+    margin-bottom: 0.3em;
+    line-height: 1.2;
+    flex: 1;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .recipe-cards .card .time,
+  .try-cards .card .time {
+    padding: 0.2em 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .recipe-cards .card .time .row,
+  .try-cards .card .time .row {
+    gap: 0.3em;
+  }
+  
+  .recipe-cards .card .time p,
+  .try-cards .card .time p {
+    font-size: 10px;
+    margin: 0;
+  }
+  
+  .recipe-cards .card .time img,
+  .try-cards .card .time img,
+  .recipe-cards .card .time svg,
+  .try-cards .card .time svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+  
+  .recipe-cards .card .time svg,
+  .try-cards .card .time svg {
+    color: inherit;
+  }
+  
+  /* Ensure text content area takes remaining space */
+  .recipe-cards .card > h5 + .time,
+  .try-cards .card > h5 + .time {
+    margin-top: auto;
+  }
+}
+
+/*Login in class*/
+.login {
+  position: relative;
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 30px 0 30px 0;
+  box-sizing: border-box;
+}
+
+/* style inputs and link buttons */
+input,
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  margin: 5px 0;
+  opacity: 0.85;
+  display: inline-block;
+  font-size: 17px;
+  line-height: 20px;
+  text-decoration: none; /* remove underline from anchors */
+}
+
+.notification {
+  display: none;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.error {
+  background-color: #FF6347; /* Red for error */
+  color: white;
+}
+
+.success {
+  background-color: #4CAF50; /* Green for success */
+  color: white;
+}
+
+input:hover,
+.btn:hover {
+  opacity: 1;
+}
+
+/* add appropriate colors to fb, twitter and google buttons */
+.fb {
+  background-color: #3B5998;
+  color: white;
+  background-image: url(./icon/icons8-facebook-48.png);
+  background-repeat: no-repeat;
+  padding-left: 3em;
+}
+
+.twitter {
+  background-color: #55ACEE;
+  color: white;
+  background-image: url(./icon/icons8-twitter-48.png);
+  background-repeat: no-repeat;
+  padding-left: 3em;
+}
+
+.google {
+  background-color: #dd4b39;
+  color: white;
+  background-image: url(./icon/icons8-google-48.png);
+  background-repeat: no-repeat;
+  padding-left: 3em;
+}
+
+/* style the submit button */
+input[type=submit] {
+  background-color: #04AA6D;
+  color: white;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+/* Two-column layout */
+.col {
+  float: left;
+  width: 50%;
+  margin: auto;
+  padding: 0 50px;
+  margin-top: 6px;
+}
+
+/* Clear floats after the columns */
+.login-row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* vertical line */
+.vl {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  border: 2px solid #ddd;
+  height: 175px;
+}
+
+/* text inside the vertical line */
+.vl-innertext{
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  padding: 8px 10px;
+}
+
+/* hide some text on medium and large screens */
+.hide-md-lg {
+  display: none;
+}
+
+/* Responsive layout - when the screen is less than 650px wide, make the two columns stack on top of each other instead of next to each other */
+@media screen and (max-width: 650px) {
+  .col {
+    width: 100%;
+    margin-top: 0;
+  }
+  /* hide the vertical line */
+  .vl {
+    display: none;
+  }
+  /* show the hidden text on small screens */
+  .hide-md-lg {
+    display: block;
+    text-align: center;
+  }
+}

@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+*,*::before,*::after{
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  color: var(--cl-2--);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cl-1--);
+    overflow-x: hidden;
+    --cl-1--:#fff;
+    --cl-2--:#000;
+    --cl-3--:#ff7426;
+    --cl-4--:#e7fafe;
+    --cl-5--:linear-gradient(180deg, rgba(231, 249, 253, 0) 0%, #e7f9fd 100%);
+    --cl-6--:rgba(0,0,0,0.6);
+    --cl-7--:rgba(0,0,0,0.05);
+}
+
+.image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mainframe {
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 70%;
+    padding: 15px;
+    margin-top: 0em;
+    margin-bottom: 7rem;
+    background-color: var(--cl-4--);
+    border-radius: 12px;
+    box-shadow: 8px 8px 17px rgba(0, 0, 0, 0.244);
+    position: relative;
+    z-index: 1;
+}
+
+
+#food-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+#food-image img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.preparation {
+    padding-left: 20px;
+}
+
+.preparation h4 {
+    color: purple;
+}
+
+h2 {
+    color: #a12f2f;
+}
+
+.preparation #Preparation-time {
+    list-style-type: none;
+}
+
+.preparation #Preparation-time ul {
+    padding-left: 20px;
+    list-style: disc;
+    line-height: 30px;
+}
+
+#Ingredients-list {
+    list-style-type: none;
+}
+
+#Ingredients-list ul {
+    padding-left: 20px;
+    list-style-type: disc;
+    line-height: 30px;
+}
+
+.instructions{
+    list-style-type: decimal;
+    justify-content: center;
+    /* padding-left: 20px; */
+    line-height: 30px;
+}
+
+.instruction b {
+    color: #a12f2f;
+}
+
+#instructions-heading {
+    list-style-type: none;
+}
+
+#instructions-heading .instruction {
+    margin-left: 20px;
+    padding-left: 10px;
+}
+
+/**/
+.Procedures{
+  list-style-type: decimal;
+  justify-content: center;
+  /* padding-left: 20px; */
+  line-height: 30px;
+}
+
+.Procedure b {
+  color: #a12f2f;
+}
+
+#procedures-heading {
+  list-style-type: none;
+}
+
+#procedures-heading .Procedure {
+  margin-left: 20px;
+  padding-left: 10px;
+}
+
+table, tr, th{
+  overflow-x: auto;
+}
+
+@media only screen and (max-width: 500px) {
+    .mainframe {
+        width: 85%;
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    .mainframe {
+        width: 90%;
+    }
+}
+
+@media only screen and (max-width: 250px) {
+    .mainframe {
+        width: 100%;
+    }
+}
+
+
+.side p{
+  line-height: 80px;
+}
+
+a{
+    display: inline-block;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+  }
+  ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  .container{
+    max-width: 90%;
+    margin: 0% auto;
+  }
+  
+/* Header section */
+.header {
+  overflow: hidden;
+  background-color:var(--cl-1--);
+  padding: 2px 2px 0px 0px;
+  position: fixed;
+  z-index: 10; 
+  top: 0em; /* Align to the top */
+  width: 100%; /* Ensure full width */
+}
+
+/* Style the header links */
+.header a {
+  float: right;
+  color: black;
+  text-align: center;
+  padding: 12px;
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 25px;
+  border-radius: 4px;
+  margin-top: 1em;
+  margin-right: 2em;
+}
+
+/* Style the logo link (notice that we set the same value of line-height and font-size to prevent the header to increase when the font gets bigger */
+.header a.logo {
+  float: left;
+  max-height: 100px; /* Adjust the logo size as needed */
+  margin-top: 0%;
+  padding-left: 4em;
+}
+
+/* Change the background color on mouse-over */
+.header a:hover {
+  color: var(--cl-3--);
+}
+
+/* Style the active/current link*/
+.header a.active {
+  background-color: dodgerblue;
+  color: white;
+}
+
+.header a.active:hover{
+  background: var(--cl-3--);
+  box-shadow: 3px 3px 6px var(--cl-6--);
+}
+
+/* Float the link section to the right */
+.header-right {
+  float: right;
+}
+
+/* Add media queries for responsiveness - when the screen is 500px wide or less, stack the links on top of each other */
+@media screen and (max-width: 500px) {
+  .header a {
+    float: none;
+    display: block;
+    text-align: left;
+    margin:0em;
+  }
+
+  .header-right {
+    float: none;
+  }
+
+  .header a.logo {
+    padding-left: 2em;
+  }
+}
+
+.logo {
+  z-index: 100; /* Ensure the logo is above the navigation */
+}
+
+.logo img {
+  max-height: 100px; /* Adjust the logo size as needed */
+  margin-top: 0%;
+  padding: 0em 0em 1em 0em;
+}
+
+nav a{
+  font-weight: 500;
+  font-size: 16px;
+}
+
+nav a:hover{
+  color:var(--cl-3--);
+  fill:var(--cl-3--);
+  text-decoration: underline; 
+}
+
+nav ul{
+  align-items: center;
+  gap: 2em;
+}
+
+@media screen and (max-width:900px) {
+  .toggleMenu{
+    position: absolute;
+    right: 7%;
+    top: 5%;
+    background-image: url(./icon/toggle-column-svgrepo-com.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 30px;
+    width: 30px;
+    height: 70px;
+    z-index: 2000;
+    transition: background-size 0.3s ease-in-out;
+  }
+  .logo {
+    background-size: contain;
+    transition: background-size 0.3s ease-in-out, background-image 0.3s ease-in-out;
+  }
+
+  .toggleMenu.active ~ .logo {
+    background-image: url(./icon/try7.svg);
+    background-size: 20px; /* Adjust this size as needed */
+  }
+
+  .toggleMenu.active{
+    position: fixed;
+    background-image: url(./icon/close-1511-svgrepo-com.svg);
+    background-size: 25px;
+  }
+  
+  .navigation {
+    position: fixed;
+    top: 5;
+    left: 0;
+    width: 100%;
+    height: 80vh;
+    background: var(--cl-1--);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.1s ease-in-out, opacity 0.2s ease-in-out;
+  }
+
+  .navigation.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .primary-links {
+    display: flex;
+    flex-direction: column-reverse;
+    list-style: none;
+   justify-content: center;
+    margin: 0;
+  }
+
+  .primary-links li {
+    margin: 5px 0;
+  }
+}
+
+footer {
+  padding: 2em 0;
+  fill: var(--cl-2--);
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2em;
+  padding: 1em 0;
+  background-repeat: no-repeat;
+}
+
+.text-content{
+  padding: 0em 1em;
+  margin: 0em 0em 0em 0em;
+  gap: 2em;
+}
+
+
+footer hr {
+  color: rgba(0, 0, 0, 0.1);
+}
+
+.copy-rights{
+  margin: auto;
+  text-align: center;
+}
+
+.back-to-top {
+  bottom: 20px;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+
+}
+
+.back-to-top a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px;
+  background-color:transparent;
+  color: black;
+  text-decoration: none; /* Removes underline from links */
+}
+
+.back-to-top a:hover {
+  color: var(--cl-3--);
+  text-decoration: underline;
+}
+
+/* Column container */
+.row {  
+  display: -ms-flexbox; /* IE10 */
+  display: flex;
+  -ms-flex-wrap: wrap; /* IE10 */
+  flex-wrap: wrap;
+}
+
+/* Create two unequal columns that sits next to each other */
+/* Sidebar/left column */
+.side {
+  -ms-flex: 20%; /* IE10 */
+  flex: 20%;
+  background-color: #f1f1f1;
+  padding: 20px;
+}
+
+/* Main column */
+.main {   
+  -ms-flex: 70%; /* IE10 */
+  flex: 70%;
+  background-color: white;
+  padding: 20px;
+}
+
+/* Footer */
+.footer {
+  padding: 30px;
+  text-align: center;
+  fill: var(--cl-2--);
+}
+
+footer hr {
+  color: rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive layout - when the screen is less than 700px wide, make the two columns stack on top of each other instead of next to each other */
+@media screen and (max-width: 700px) {
+  .row {   
+    flex-direction: column;
+  }
+}
+
+/* Responsive layout - when the screen is less than 400px wide, make the navigation links stack on top of each other instead of next to each other */
+@media screen and (max-width: 400px) {
+  .navbar a {
+    float: none;
+    width: 100%;
+  }
+}
+
+/*category cards*/
+
+.category, .recipe, .try{
+  padding: 2em 0;
+}
+
+.category-title{
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2em;
+}
+
+h2{
+  font-weight: 600;
+  font-size: clamp(30px, 5vw, 43px);
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.category-title a {
+  font-weight: 600;
+  font-size: 16px;
+  background: var(--cl-4--);
+  padding: 0.8em 1.5em;
+  border-radius: 15px;
+}
+
+.category-title a:hover{
+  background: var(--cl-3--);
+  color: var(--cl-1--);
+  box-shadow:3px 3px 6px var(--cl-6--);
+}
+
+.category-cards{
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2em;
+  padding: 2em 0;
+  text-transform: capitalize;
+}
+
+.category.container{
+  margin-top: 2em;
+}
+
+.cat-card{
+  text-align: center;
+  background: linear-gradient(180deg, rgba(112, 130, 70, 0)0%, rgba(112, 130, 70, 0.2)100%);
+  padding: 1em;
+  border-radius: 30px;
+}
+
+
+.cat-card h6{
+  font-weight: 600;
+  font-size: 18px;
+  padding-top: 1.5em;
+}
+
+.cat-card:hover, .card:hover, .instagram-cards a:hover{
+  transform: scale(0.95);
+}
+
+@media screen and (max-width:250px) {
+  .category-cards{
+    height: 10%;
+    flex-direction: column;
+  }
+}
